@@ -714,6 +714,26 @@ Works from regular or virtual Dired, guarding when file is missing."
       (user-error "No file at point"))))
 
 ;; Share one details setting across Dired buffers for this session.
+(defun my/dired-list-zip ()
+  "List the ZIP at point without visiting or extracting it."
+  (interactive)
+  (let* ((file (dired-get-file-for-visit))
+         (directory (file-name-directory file))
+         (buffer (get-buffer-create "*ZIP contents*")))
+    (unless (string-match-p "\\.zip\\'" (downcase file))
+      (user-error "The file at point is not a ZIP archive"))
+    (with-current-buffer buffer
+      (let ((inhibit-read-only t)
+            (default-directory directory))
+        (erase-buffer)
+        (let ((status (process-file "unzip" nil t nil "-l"
+                                    (concat "./" (file-name-nondirectory file)))))
+          (goto-char (point-min))
+          (special-mode)
+          (unless (eq status 0)
+            (message "unzip failed; see *ZIP contents* for details")))))
+    (display-buffer buffer)))
+
 (defvar my/dired-details-hidden nil
   "Whether to hide details in all Dired buffers this session.")
 
