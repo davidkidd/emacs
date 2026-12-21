@@ -1,3 +1,4 @@
+;;; init-lsp.el -*- lexical-binding: nil; -*-
 (setq gc-cons-threshold 100000000)
 
 (use-package lsp-mode

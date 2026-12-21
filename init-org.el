@@ -12,7 +12,7 @@
 
 (defun my/org-project-org-files ()
   "Return Org files belonging to the current project."
-  (if-let ((project (project-current nil)))
+  (if-let* ((project (project-current nil)))
       (seq-filter
        (lambda (file)
          (string-match-p "\\.org\\'" file))
@@ -54,7 +54,7 @@
   (when-let* ((buffer (org-capture-get :original-buffer))
               ((buffer-live-p buffer)))
     (with-current-buffer buffer
-      (when-let ((project (project-current nil)))
+      (when-let* ((project (project-current nil)))
         (file-name-as-directory
          (expand-file-name (project-root project)))))))
 

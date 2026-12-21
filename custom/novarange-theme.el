@@ -1,4 +1,4 @@
-;;; novarange-theme.el --- Theme
+;;; novarange-theme.el --- Theme -*- lexical-binding: nil; -*-
 
 ;; Copyright (C) 2024 , 
 

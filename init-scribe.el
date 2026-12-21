@@ -1,3 +1,4 @@
+;;; init-scribe.el -*- lexical-binding: nil; -*-
 (defgroup nova-scribe nil
   "Use nova_scribe from Emacs."
   :group 'external)

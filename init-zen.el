@@ -1,3 +1,4 @@
+;;; init-zen.el -*- lexical-binding: nil; -*-
 ;; A 'zen' mode used for centring a buffer.
 ;; Useful on very wide screens or when editing long-form text.
 ;;

@@ -1,3 +1,4 @@
+;;; init-media.el -*- lexical-binding: nil; -*-
 ;; Simple setup for emms, uses the vlc backend.
 ;; There's a minimal transient menu for basic functions.
 ;; The menu is designed around loading/playing the last .pls file that was loaded via the menu.

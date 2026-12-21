@@ -144,7 +144,7 @@ De-dupes by rendered indicator text so the same thing doesn't appear twice."
   (let ((seen (make-hash-table :test #'equal))
         parts)
     (dolist (m my/modeline-prominent-minor-modes)
-      (when-let ((s (my/modeline--minor-mode-indicator m)))
+      (when-let* ((s (my/modeline--minor-mode-indicator m)))
         ;; Ensure we render any mode-line forms to a string, then trim.
         (setq s (string-trim (format-mode-line s)))
         (when (and (not (string-empty-p s))
@@ -165,7 +165,7 @@ De-dupes by rendered indicator text so the same thing doesn't appear twice."
 (defun my/modeline--identity-segment ()
   "Return stable identity segment (project, filename, modified, major mode)."
   (format "%s%s%s  %s"
-          (if-let ((p (my/modeline--project-name)))
+          (if-let* ((p (my/modeline--project-name)))
               (format "[%s] " p)
             "")
           (my/modeline--filename)

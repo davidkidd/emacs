@@ -866,7 +866,7 @@ remove an obsolete managed file and return nil."
   (delq nil
         (mapcar
          (lambda (account)
-           (when-let ((mailbox (plist-get account :all-mail-mailbox)))
+           (when-let* ((mailbox (plist-get account :all-mail-mailbox)))
              (expand-file-name
               (concat (string-remove-prefix
                        "/" (plist-get account :maildir-root))
@@ -908,7 +908,7 @@ Refuse missing, empty, or visibly pending state rather than guessing."
       (let ((directory (expand-file-name subdirectory maildir)))
         (when (file-directory-p directory)
           (dolist (file (directory-files directory t directory-files-no-dot-files-regexp))
-            (when-let ((uid (and (file-regular-p file)
+            (when-let* ((uid (and (file-regular-p file)
                                  (my/email--mbsync-maildir-file-uid file))))
               (unless (gethash uid tracked)
                 (push file orphans)))))))
@@ -993,7 +993,7 @@ RUN-IN-BACKGROUND, hide the update buffer.  The normal Mu4e update command uses
 
 (defun my/email--message-in-root-p (msg root)
   "Return non-nil when MSG belongs to maildir ROOT."
-  (when-let ((maildir (and msg (mu4e-message-field msg :maildir))))
+  (when-let* ((maildir (and msg (mu4e-message-field msg :maildir))))
     (or (string= maildir (directory-file-name root))
         (string-prefix-p (concat (directory-file-name root) "/")
                          maildir))))
@@ -1123,7 +1123,7 @@ RUN-IN-BACKGROUND, hide the update buffer."
 
 (defun my/email--main-action-command-at-point ()
   "Return the command attached to the dashboard action at point."
-  (when-let ((map (get-text-property (point) 'keymap)))
+  (when-let* ((map (get-text-property (point) 'keymap)))
     (lookup-key map (kbd "RET"))))
 
 (defun my/email--main-delete-actions (commands)
@@ -1138,7 +1138,7 @@ RUN-IN-BACKGROUND, hide the update buffer."
 
 (defun my/email--customize-main-dashboard (&rest _)
   "Remove the Maildirs section and add grouped update actions."
-  (when-let ((buffer (get-buffer mu4e-main-buffer-name)))
+  (when-let* ((buffer (get-buffer mu4e-main-buffer-name)))
     (with-current-buffer buffer
       (let ((inhibit-read-only t))
         (save-excursion

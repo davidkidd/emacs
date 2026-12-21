@@ -328,7 +328,7 @@ session starts in Agent Shell with no scratch buffer beside it."
         (progn
           (delete-other-windows)
           (with-current-buffer (my/quick-launch-agent-shell)
-            (when-let ((scratch (get-buffer "*scratch*")))
+            (when-let* ((scratch (get-buffer "*scratch*")))
               (unless (get-buffer-window scratch)
                 (kill-buffer scratch)))))
       (select-window (split-window-right))
@@ -462,7 +462,7 @@ If a timestamp is provided, appends the time difference from now."
 
 (defun my/quick-install--refresh-desktop-database ()
   "Refresh the user desktop application database when supported."
-  (when-let ((program (executable-find "update-desktop-database")))
+  (when-let* ((program (executable-find "update-desktop-database")))
     (call-process program nil nil nil
                   (expand-file-name "~/.local/share/applications"))))
 
@@ -709,14 +709,14 @@ If a timestamp is provided, appends the time difference from now."
     (unless (executable-find "gio")
       (user-error "Cannot launch desktop entries because gio is unavailable"))
     (let ((application-command (list "gio" "launch" path)))
-      (if-let ((uwsm-app (executable-find "uwsm-app")))
+      (if-let* ((uwsm-app (executable-find "uwsm-app")))
           (append (list uwsm-app "--") application-command)
         application-command))))
 
 (defun my/desktop-launch--detached (entry)
   "Launch ENTRY independently from the Emacs process lifecycle."
   (let ((command (my/desktop-launch--detached-command entry)))
-    (if-let ((setsid (executable-find "setsid")))
+    (if-let* ((setsid (executable-find "setsid")))
         (let ((status (apply #'call-process
                              setsid nil nil nil "-f" command)))
           (unless (and (integerp status) (zerop status))
